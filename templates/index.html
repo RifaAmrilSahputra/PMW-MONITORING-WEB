@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Monitoring PMW</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <p class="tagline">Program Mahasiswa Wirausaha</p>
+            <h1>Monitoring PMW</h1>
+            <p class="desc">Kelola masalah wirausaha dengan solusi cerdas</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Input Masalah</h2>
+                <form method="POST">
+                    <div class="form-group">
+                        <textarea 
+                            name="teks" 
+                            rows="4"
+                            placeholder="Tuliskan masalah yang Anda hadapi..."
+                            required
+                        ></textarea>
+                    </div>
+                    <button type="submit">Analisis</button>
+                </form>
+            </div>
+
+            {% if prediction %}
+            <div class="card result">
+                <h2>Hasil Analisis</h2>
+                <div class="result-item">
+                    <span class="label">Kategori</span>
+                    <span class="category">{{ prediction }}</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Solusi</span>
+                    <p class="solution">{{ solusi }}</p>
+                </div>
+            </div>
+            {% endif %}
+        </main>
+
+        <footer>
+            <p>© 2026 PMW Monitoring</p>
+        </footer>
+    </div>
+</body>
+</html>
